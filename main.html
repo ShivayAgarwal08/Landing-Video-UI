@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Services | Premium Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* === VARIABLES & THEME === */
+        :root {
+            --bg-color: #030712; /* Deep dark blue/black */
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8; /* Slate 400 */
+            --accent-glow: #6366f1; /* Indigo */
+            --card-border: rgba(255, 255, 255, 0.15); /* Crisper lines */
+            --font-main: 'Outfit', sans-serif;
+            --container-width: 1400px; /* Wider for columns */
+        }
+
+        /* === RESET & BASE === */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Ambient Background Effects */
+        .ambient-light {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.3;
+            animation: floatBlob 20s infinite alternate ease-in-out;
+        }
+
+        .blob-1 { width: 600px; height: 600px; background: #4f46e5; top: -200px; left: -100px; }
+        .blob-2 { width: 500px; height: 500px; background: #c026d3; bottom: -100px; right: -100px; animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; background: #06b6d4; top: 40%; left: 60%; animation-delay: -10s; }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, -60px) scale(1.1); }
+        }
+
+        /* Anti-Gravity Particles (Dust) */
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0.2;
+            filter: blur(1px);
+            z-index: 1;
+            transition: transform 0.2s ease-out;
+        }
+
+        .particle-fast { width: 4px; height: 4px; opacity: 0.3; filter: blur(0px); }
+        .particle-medium { width: 8px; height: 8px; opacity: 0.15; filter: blur(2px); }
+        .particle-slow { width: 12px; height: 12px; opacity: 0.1; filter: blur(4px); }
+
+        /* Subtle Grid */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+        }
+
+        /* === MAIN LAYOUT === */
+        .main-wrapper {
+            width: 100%;
+            max-width: var(--container-width);
+            padding: 4rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        /* Top Header Section */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .section-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.9rem;
+            color: var(--accent-glow);
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .section-tag-line { width: 40px; height: 2px; background: var(--accent-glow); border-radius: 2px; }
+
+        .section-title {
+            font-size: 3rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            max-width: 400px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* === COLUMNS LAYOUT (New Style) === */
+        .columns-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            width: 100%;
+            border-left: 1px solid var(--card-border);
+        }
+
+        .column-item {
+            position: relative;
+            padding: 2rem;
+            min-height: 400px; /* Tall columns */
+            border-right: 1px solid var(--card-border);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: background 0.3s ease, transform 0.12s ease-out;
+            will-change: transform;
+            cursor: pointer;
+        }
+
+        .column-item:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        /* Staggered Vertical Alignment */
+        /* Odd items (1, 3) stay top */
+        .column-item:nth-child(odd) {
+            justify-content: flex-start;
+        }
+        
+        /* Even items (2, 4) pushed down */
+        .column-item:nth-child(even) {
+            padding-top: 150px; /* Creates the staggered "stand" look */
+        }
+
+        .circle-badge {
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .column-item:hover .circle-badge {
+            border-color: var(--accent-glow);
+            color: var(--accent-glow);
+            background: rgba(99, 102, 241, 0.1);
+            transform: scale(1.1);
+        }
+
+        .item-title {
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--text-primary);
+        }
+
+        /* Hover Reveal Image */
+        /* Hover Reveal Image */
+        .hover-reveal {
+            position: fixed;
+            width: 300px;
+            height: 220px;
+            pointer-events: none;
+            z-index: 100;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(0.8) rotate(-5deg);
+            transition: opacity 0.3s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .hover-reveal img,
+        .hover-reveal video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hover-reveal.is-visible {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .columns-container {
+                grid-template-columns: 1fr 1fr;
+                border-left: none;
+            }
+            .column-item {
+                border-left: 1px solid var(--card-border);
+                border-bottom: 1px solid var(--card-border);
+                min-height: 300px;
+            }
+            .column-item:nth-child(even) { padding-top: 2rem; } /* Reset stagger on mobile/tablet */
+        }
+        
+        @media (max-width: 600px) {
+            .columns-container {
+                grid-template-columns: 1fr;
+            }
+            .header-section { flex-direction: column; align-items: flex-start; gap: 2rem; }
+            .section-title { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light">
+        <div class="grid-overlay"></div>
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="main-wrapper">
+
+
+        <!-- Staggered Columns Section -->
+        <div class="columns-container">
+            <!-- Item A -->
+            <div class="column-item" data-img="videos/1_gif.mp4">
+                <div class="circle-badge">A</div>
+                <h3 class="item-title">Still Standing<br>in long queue? </h3>
+            </div>
+
+            <!-- Item B (Staggered Down) -->
+            <div class="column-item" data-img="videos/2 (2).mp4">
+                <div class="circle-badge">B</div>
+                <h3 class="item-title">Still Waiting<br>for you turn?</h3>
+            </div>
+
+            <!-- Item C -->
+            <div class="column-item" data-img="videos/3.mp4">
+                <div class="circle-badge">C</div>
+                <h3 class="item-title">Start using<br>Jprint Now!!</h3>
+            </div>
+
+            <!-- Item D (Staggered Down) -->
+            <div class="column-item" data-img="videos/4.mp4">
+                <div class="circle-badge">D</div>
+                <h3 class="item-title">Side Effects of<br>Jprint (:</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Media Container (Supports Video & Image) -->
+    <div class="hover-reveal" id="hoverReveal">
+        <img src="" id="revealImage" alt="Preview" style="display: none;">
+        <video id="revealVideo" loop muted playsinline style="display: none;"></video>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const columns = document.querySelectorAll('.column-item');
+            const reveal = document.getElementById('hoverReveal');
+            const revealImg = document.getElementById('revealImage');
+            const revealVideo = document.getElementById('revealVideo');
+            const ambient = document.querySelector('.ambient-light');
+            
+            // Create Anti-Gravity Particles
+            const particleCount = 20;
+            const particles = [];
+            
+            for (let i = 0; i < particleCount; i++) {
+                const p = document.createElement('div');
+                const type = i % 3 === 0 ? 'fast' : (i % 3 === 1 ? 'medium' : 'slow');
+                p.className = `particle particle-${type}`;
+                
+                // Random position
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                p.style.left = `${x}px`;
+                p.style.top = `${y}px`;
+                
+                ambient.appendChild(p);
+                particles.push({
+                    el: p,
+                    type: type,
+                    originX: x,
+                    originY: y
+                });
+            }
+
+            // Velocity & Dynamic Rotation State
+            let lastMouseX = 0;
+            let mouseVelocityX = 0;
+            let targetRotation = 0;
+            let currentRotation = 0;
+            
+            // Mouse tracking & Anti-Gravity Effect
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                // Calculate Mouse Velocity for dynamic rotation
+                mouseVelocityX = x - lastMouseX;
+                lastMouseX = x;
+                
+                // Target rotation based on velocity (leaning into movement)
+                targetRotation = mouseVelocityX * 0.5;
+                // Clamp rotation
+                if (targetRotation > 15) targetRotation = 15;
+                if (targetRotation < -15) targetRotation = -15;
+
+                // Move hover media
+                reveal.style.left = `${x}px`;
+                reveal.style.top = `${y}px`;
+
+                // Smoothly update rotation (lerp could be used but CSS transition helps)
+                reveal.style.transform = `translate(-50%, -50%) rotate(${targetRotation}deg)`;
+
+                // Move Particles at different speeds
+                particles.forEach(p => {
+                    const divisor = p.type === 'fast' ? 15 : (p.type === 'medium' ? 25 : 40);
+                    const dx = (x - window.innerWidth / 2) / divisor;
+                    const dy = (y - window.innerHeight / 2) / divisor;
+                    p.el.style.transform = `translate(${dx}px, ${dy}px)`;
+                });
+
+                // Calculate and apply anti-gravity drift for each card
+                columns.forEach(col => {
+                    const rect = col.getBoundingClientRect();
+                    const centerX = rect.left + rect.width / 2;
+                    const centerY = rect.top + rect.height / 2;
+
+                    // Move slightly AWAY from cursor (the anti-gravity feel)
+                    // Higher divisor = subtler movement
+                    const dx = (centerX - x) / 50; 
+                    const dy = (centerY - y) / 50;
+
+                    col.style.transform = `translate(${dx}px, ${dy}px)`;
+                });
+            });
+
+            columns.forEach(col => {
+                col.addEventListener('mouseenter', () => {
+                    const mediaUrl = col.getAttribute('data-img'); // We'll use this attribute for both
+                    if (!mediaUrl) return;
+
+                    const isVideo = mediaUrl.endsWith('.mp4') || mediaUrl.endsWith('.webm');
+
+                    if (isVideo) {
+                        // Show Video
+                        revealImg.style.display = 'none';
+                        revealVideo.style.display = 'block';
+                        revealVideo.src = mediaUrl;
+                        revealVideo.play();
+                    } else {
+                        // Show Image
+                        revealVideo.style.display = 'none';
+                        revealVideo.pause(); // stop previous video
+                        revealImg.style.display = 'block';
+                        revealImg.src = mediaUrl;
+                    }
+                    
+                    reveal.classList.add('is-visible');
+                });
+
+                col.addEventListener('mouseleave', () => {
+                    reveal.classList.remove('is-visible');
+                    // Optional: pause video on leave to save resources
+                    setTimeout(() => {
+                        if(!reveal.classList.contains('is-visible')) {
+                            revealVideo.pause();
+                            revealVideo.src = "";
+                        }
+                    }, 300);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -20,7 +20,7 @@ A premium, highly interactive Landing Page UI featuring immersive "Anti-Gravity"
 ## 🚀 Getting Started
 
 1. Clone the repository.
-2. Open `main.html` in any modern web browser.
+2. Open `index.html` in any modern web browser.
 3. No build step or dependencies required!
 
 ## 📸 Preview
